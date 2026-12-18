@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دي لايف | D-Life</title>
+    <!-- خط Tajawal من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==================== Reset & Variables ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-deep: #050505;
+            --bg-surface: #0e0e11;
+            --bg-card: #141419;
+            --bg-card-hover: #1c1c24;
+            --border: #22222e;
+            --border-glow: #2f2f42;
+            --text-main: #ffffff;
+            --text-muted: #8e8ea0;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --accent-glow: rgba(59, 130, 246, 0.25);
+            --accent-cyan: #06b6d4;
+            --discord-color: #5865F2;
+            --success: #22c55e;
+            --danger: #ef4444;
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* ==================== Header & Navigation ==================== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+            color: #fff;
+            padding: 2px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 800;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 22px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 6px 0;
+        }
+
+        nav a:hover, nav a.active {
+            color: #fff;
+        }
+
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-cyan));
+            border-radius: 2px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-discord {
+            background: var(--discord-color);
+            color: #fff;
+            padding: 9px 18px;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.92rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-discord:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+        }
+
+        /* ==================== Sections Base ==================== */
+        .section-view {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+            padding: 50px 8% 80px;
+            max-width: 1300px;
+            margin: 0 auto;
+            width: 100%;
+            flex: 1;
+        }
+
+        .section-view.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 5px 16px;
+            border-radius: 30px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(180deg, #ffffff 0%, #a1a1aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* ==================== 1. الصفحة الرئيسية ==================== */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 22px;
+            max-width: 900px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #60a5fa, var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 680px;
+            margin-bottom: 35px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-main {
+            background: #ffffff;
+            color: #000000;
+            padding: 14px 34px;
+            border-radius: var(--radius-md);
+            font-weight: 800;
+            font-size: 1.05rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-main:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            padding: 14px 34px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 1.05rem;
+            text-decoration: none;
+            border: 1px solid var(--border-glow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-surface);
+            border-color: var(--text-muted);
+        }
+
+        /* ==================== قسم قوانين دي لايف ==================== */
+        .rules-sub-nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .sub-tab-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sub-tab-btn:hover, .sub-tab-btn.active {
+            background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .rules-sub-view {
+            display: none;
+        }
+
+        .rules-sub-view.active {
+            display: block;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto 35px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 16px 22px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .def-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: var(--radius-md);
+            transition: all 0.3s ease;
+        }
+
+        .def-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-glow);
+            transform: translateY(-4px);
+        }
+
+        .def-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent-cyan);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 18px;
+            font-weight: 800;
+        }
+
+        .def-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .def-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .rules-notice {
+            margin-top: 35px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        /* ==================== قسم التقديمات والتفعيل ==================== */
+        .app-departments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .dept-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: right;
+        }
+
+        .dept-btn:hover, .dept-btn.active {
+            background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .form-container {
+            max-width: 820px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .form-title-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 18px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-title-bar h3 {
+            font-size: 1.35rem;
+            color: #fff;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #e4e4e7;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-submit {
+            flex: 1;
+            min-width: 220px;
+            background: linear-gradient(135deg, var(--discord-color), var(--accent));
+            color: #fff;
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            font-size: 1.08rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            opacity: 0.95;
+            transform: translateY(-2px);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-preview {
+            background: var(--bg-surface);
+            color: #fff;
+            border: 1px solid var(--border-glow);
+            padding: 16px 22px;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-preview:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .status-msg {
+            display: none;
+            margin-top: 18px;
+            padding: 14px 18px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .status-msg.success {
+            display: block;
+            background: rgba(34, 197, 94, 0.14);
+            color: #86efac;
+            border: 1px solid rgba(34, 197, 94, 0.35);
+        }
+
+        .status-msg.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.14);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.35);
+        }
+
+        .summary-box {
+            display: none;
+            margin-top: 24px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glow);
+            border-radius: var(--radius-md);
+            padding: 22px;
+        }
+
+        .summary-box h4 {
+            color: var(--accent-cyan);
+            margin-bottom: 12px;
+        }
+
+        .summary-box pre {
+            white-space: pre-wrap;
+            color: #e4e4e7;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 14px;
+        }
+
+        /* ==================== Footer ==================== */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 35px 8%;
+            background: var(--bg-deep);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-top: auto;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 15px; }
+            nav ul { gap: 14px; font-size: 0.92rem; justify-content: center; }
+            .hero h1 { font-size: 2.3rem; }
+            .section-view { padding: 40px 5% 60px; }
+            .form-container { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- القائمة العلوية Header -->
+    <header>
+        <a href="#" class="logo" onclick="switchTab('home')">
+            دي لايف <span class="logo-badge">D-Life</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#home" id="nav-home" class="active" onclick="switchTab('home')">الرئيسية</a></li>
+                <li><a href="#dlife-rules" id="nav-dlife-rules" onclick="switchTab('dlife-rules')">قوانين دي لايف</a></li>
+                <li><a href="#activation" id="nav-activation" onclick="switchTab('activation')">التفعيل</a></li>
+                <li><a href="#applications" id="nav-applications" onclick="switchTab('applications')">التقديمات</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a href="https://discord.gg/eacZGR48VA" target="_blank" class="btn-discord">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                سيرفر الديسكورد
+            </a>
+        </div>
+    </header>
+
+    <!-- 1. الصفحة الرئيسية Home -->
+    <section id="view-home" class="section-view active">
+        <div class="hero">
+            <div class="section-tag">الحياة الواقعية</div>
+            <h1>موقع <span>دي لايف (D-Life)</span> للحياة الواقعية</h1>
+            <p class="hero-desc">
+                يمكنك الاطلاع على قوانين دي لايف أو إرسال طلب التفعيل أو التقديم على الأقسام أو الدخول إلى سيرفر الديسكورد مباشرة.
+            </p>
+            <div class="hero-btns">
+                <button class="btn-main" onclick="switchTab('dlife-rules')">قوانين دي لايف</button>
+                <button class="btn-outline" onclick="switchTab('activation')">التفعيل</button>
+                <button class="btn-outline" onclick="switchTab('applications')">التقديمات</button>
+                <a href="https://discord.gg/eacZGR48VA" target="_blank" class="btn-outline">دخول السيرفر</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. روم قوانين دي لايف -->
+    <section id="view-dlife-rules" class="section-view">
+        <div class="section-header">
+            <div class="section-tag">قوانين دي لايف</div>
+            <h2 class="section-title">قوانين دي لايف</h2>
+            <p class="section-desc">جميع قوانين سيرفر دي لايف للحياة الواقعية.</p>
+        </div>
+
+        <div class="rules-sub-nav">
+            <button class="sub-tab-btn active" onclick="switchSubTab('role-rules', this)">قوانين الرول</button>
+            <button class="sub-tab-btn" onclick="switchSubTab('server-rules', this)">قوانين السيرفر</button>
+            <button class="sub-tab-btn" onclick="switchSubTab('black-gmc', this)">الجمس الأسود</button>
+            <button class="sub-tab-btn" onclick="switchSubTab('red-gmc', this)">الجمس الأحمر</button>
+        </div>
+
+        <!-- قسم قوانين الرول -->
+        <div id="sub-role-rules" class="rules-sub-view active">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="ابحث عن قانون..." onkeyup="filterRules('rulesCardsGrid', 'searchInput')">
+            </div>
+
+            <div class="cards-grid" id="rulesCardsGrid">
+                <div class="def-card"><div class="def-icon">1</div><h3>قانون 1</h3><p>يمنع على المجرم خطف مواطن او عسكري وحده اقل شي عددكم 3</p></div>
+                <div class="def-card"><div class="def-icon">2</div><h3>قانون 2</h3><p>ممنوع تدخل تسوي نفسك عندك عصابه لازم تسجل العصابه داخل الروم ثم تتوجه الي الاداره</p></div>
+                <div class="def-card"><div class="def-icon">3</div><h3>قانون 3</h3><p>يمنع تلبس لبس اي عصابه اخرى و انت مو منها</p></div>
+                <div class="def-card"><div class="def-icon">4</div><h3>قانون 4</h3><p>ممنوع تدخل تسمي نفسك أسماء ريسبكت يقول أنا كبير أنا زعيم +مشاهير+ فتح عصابه غير رسميه يسبب أزاله تفعيل</p></div>
+                <div class="def-card"><div class="def-icon">5</div><h3>قانون 5</h3><p>يمنع سرقه او الخطف دون عدد كافي<br>سرقه : بنك 5 إلى 9<br>بقاله : 2 إلى 3</p></div>
+                <div class="def-card"><div class="def-icon">6</div><h3>قانون 6</h3><p>ممنوع تلاقي تفاوض او فأيت بين عساكر ومجرمين وتتدخل</p></div>
+                <div class="def-card"><div class="def-icon">7</div><h3>قانون 7</h3><p>ممنوع الطلق بل مستشفى و المحكمه او مركز الشرطه إلا في وجود سناريو</p></div>
+                <div class="def-card"><div class="def-icon">8</div><h3>قانون 8</h3><p>ممنوع تسرق سياره احد او تلاقي سياره حق شرطه تسرقها</p></div>
+                <div class="def-card"><div class="def-icon">9</div><h3>قانون 9</h3><p>ممنوع القتل العشوائي / RDM</p></div>
+                <div class="def-card"><div class="def-icon">10</div><h3>قانون 10</h3><p>ممنوع استخدام الثغرات او القلشات</p></div>
+                <div class="def-card"><div class="def-icon">11</div><h3>قانون 11</h3><p>يمنع استخدام معلومات من خارج الرول إلى داخل الرول بلاي</p></div>
+                <div class="def-card"><div class="def-icon">12</div><h3>قانون 12</h3><p>الشرطه و العصابات والمواطنين ملزمين بالحياه الواقعيه</p></div>
+                <div class="def-card"><div class="def-icon">13</div><h3>قانون 13</h3><p>ممنوع التواصل مع الاداره و الرقابه داخل رول في الدس الا اذا في تخريب</p></div>
+                <div class="def-card"><div class="def-icon">14</div><h3>قانون 14</h3><p>يمنع الإساءة اللفظيه او العنصريه داخل وخارج الرول</p></div>
+                <div class="def-card"><div class="def-icon">15</div><h3>قانون 15</h3><p>ممنوع مهاجمه الشرطه او المواطنين بدون سبب</p></div>
+                <div class="def-card"><div class="def-icon">16</div><h3>قانون 16</h3><p>الالتزام الكامل بالشخصيه وعدم الخروج عن الدور</p></div>
+                <div class="def-card"><div class="def-icon">17</div><h3>قانون 17</h3><p>ممنوع رجوع الي مكان موتك بدون سبب منطقي</p></div>
+                <div class="def-card"><div class="def-icon">18</div><h3>قانون 18</h3><p>يجب احترام نتجيه اي موقف تتعرض له مهما كان</p></div>
+                <div class="def-card"><div class="def-icon">19</div><h3>قانون 19</h3><p>يمنع نشر اي محتوى ديني او سياسي</p></div>
+                <div class="def-card"><div class="def-icon">20</div><h3>قانون 20</h3><p>ممنوع إذا كنت في فايت او مسقط او مكلبش من شرطه تطلع من سيرفر إلا إذا معك عذر+ تصوير</p></div>
+                <div class="def-card"><div class="def-icon">21</div><h3>قانون 21</h3><p>يجب ان يكون تفاعل كلامي قبل إطلاق النار</p></div>
+                <div class="def-card"><div class="def-icon">22</div><h3>قانون 22</h3><p>ممنوع تروح المحكمة او مركز الشرطه بدون سبب</p></div>
+                <div class="def-card"><div class="def-icon">23</div><h3>قانون 23</h3><p>إذا كان لك شخصيتين يمنع نقل معلومه من شخصيه الاوله الي الشخصيه الثانيه</p></div>
+                <div class="def-card"><div class="def-icon">24</div><h3>قانون 24</h3><p>ممنوع تسوي أشياء مستحيله زي انك تواجه عساكر عدد كثير عليك الالتزام بالخوف على حياتك</p></div>
+                <div class="def-card"><div class="def-icon">25</div><h3>قانون 25</h3><p>إذا مت أنسى كل الاحدات قبل موتك</p></div>
+                <div class="def-card"><div class="def-icon">26</div><h3>قانون 26</h3><p>ممنوع خطف جميع لاعبين داخل مناطق الامنه :<br>مستشفى | المعرض | المحكمه | المناطق العامه اللي هي اول ما ترسبن في السيرفر</p></div>
+                <div class="def-card"><div class="def-icon">27</div><h3>قانون 27</h3><p>الجرائم لها حدود ماتخطف احد وتقتل عل أشياء تافه</p></div>
+                <div class="def-card"><div class="def-icon">28</div><h3>قانون 28</h3><p>ممنوع التحلل إذا كنت مسقط من و اذا رسبنت في المستشفى خليك واقف و بلغ الرقابة و الرقابة تقول ل العصابة او الشرطة</p></div>
+                <div class="def-card"><div class="def-icon">29</div><h3>قانون 29</h3><p>احترام السيرفر+الالتزام بالقوانين</p></div>
+                <div class="def-card"><div class="def-icon">30</div><h3>قانون 30</h3><p>إذا أشخاص واحد رفعو عليك سلاح لا تهرب ارفع يدك الا اذا كان معك سلاح دافع عن نفسك</p></div>
+            </div>
+            <p class="rules-notice">لن ناسمح من ياخذ القوانين<br>قوانين ابو عتب</p>
+        </div>
+
+        <!-- قسم قوانين السيرفر -->
+        <div id="sub-server-rules" class="rules-sub-view">
+            <div class="search-box">
+                <input type="text" id="serverSearchInput" placeholder="ابحث عن قانون..." onkeyup="filterRules('serverRulesCardsGrid', 'serverSearchInput')">
+            </div>
+            <div class="cards-grid" id="serverRulesCardsGrid">
+                <div class="def-card"><div class="def-icon">1</div><h3>ممنوع : القذف</h3><p>ممنوع : القذف</p></div>
+                <div class="def-card"><div class="def-icon">2</div><h3>الاهانات</h3><p>الاهانات ( اذا قمت بالاهانت شخص تعرفه في غاية المزح وقام بلغ عليك سيتم معاقبتك)</p></div>
+                <div class="def-card"><div class="def-icon">3</div><h3>ممنوع السبام</h3><p>ممنوع السبام او بمعنى اخر تكرار الكلام ورا بعض ب استمرار</p></div>
+                <div class="def-card"><div class="def-icon">4</div><h3>التلميح والتشفير</h3><p>ممنوع : التلميح لأشياء غير لائقة أو التشفير لكلمات غير لائقة</p></div>
+                <div class="def-card"><div class="def-icon">5</div><h3>اقامة المشاكل</h3><p>ممنوع اقامة المشاكل بالسيرفر مهما كانت - " مشاكل خارج السيرفر لا علاقه لنا بها "</p></div>
+                <div class="def-card"><div class="def-icon">6</div><h3>التشبيك ومواضيع الحب</h3><p>يمنع التشبيك والتطرق لمواضيع الحب او التلميح لها منعاً باتا</p></div>
+                <div class="def-card"><div class="def-icon">7</div><h3>المواضيع الدينية والسياسية</h3><p>يمنع التطرق للمواضيع الدينية و السياسية</p></div>
+                <div class="def-card"><div class="def-icon">8</div><h3>وظيفة الشاتات</h3><p>الالتزام بوظيفة كل شات متواجد وعدم التخريب به</p></div>
+                <div class="def-card"><div class="def-icon">9</div><h3>ممنوع : النشر</h3><p>ممنوع : النشر للسيرفرات ، حسابات التواصل الاجتماعي او للمتاجر</p></div>
+                <div class="def-card"><div class="def-icon">10</div><h3>البيع والشراء</h3><p>ممنوع البيع والشراء داخل السيرفر</p></div>
+                <div class="def-card"><div class="def-icon">11</div><h3>الاساءة للآخرين</h3><p>يمنع الاسائه للسيرفرات او المشاهير الاخرين</p></div>
+                <div class="def-card"><div class="def-icon">12</div><h3>احترام طاقم الادارة</h3><p>الرجاء احترام كامل طاقم الادارة</p></div>
+                <div class="def-card"><div class="def-icon">13</div><h3>الالتزام بتوجيهات الاداري</h3><p>في حال طلب منك اداري التوقف عن شي قف عن فعله</p></div>
+                <div class="def-card"><div class="def-icon">14</div><h3>شؤون الادارة</h3><p>ممنوع التدخل بشؤون الادارة وطلب منهم معلومات حساسة</p></div>
+                <div class="def-card"><div class="def-icon">15</div><h3>رد الخطأ</h3><p>يمنع رد الخطأ بـ خطأ ، لان اصلاح الخطأ لايتم برد الخطأ نفسه بل يتم بمحاسبة الشخص عن طريق رفع شكوى للإدارة من خلال روم البلاغات</p></div>
+            </div>
+            <p class="rules-notice">لن نسامح اي شخص ياخذ القوانين<br>قوانين ابو عتب</p>
+        </div>
+
+        <!-- قسم الجمس الأسود -->
+        <div id="sub-black-gmc" class="rules-sub-view">
+            <div class="cards-grid">
+                <div class="def-card"><div class="def-icon">1</div><h3>الـجـمـس الأسـود وش يسوي؟</h3><p>اول شي لما الكل يدخل الرول يبدا صاحب الجمس تحضير الكل.</p></div>
+                <div class="def-card"><div class="def-icon">2</div><h3>الـجـمـس الأسـود كيف يحضر؟</h3><p>قبل كل رول يكون فيه فويس تحضير يخشون الكل و يدخلون وهاكذا</p></div>
+                <div class="def-card"><div class="def-icon">3</div><h3>الـجـمـس الأسـود وش الي ممنوع عنده؟</h3><p>1 - ممنوع تفحط قدامه او تشطفة<br>2 - اذا ما وقفت له او مافتحت له الطريق بتتحول الى الـجـمـس الأحـمـر<br>3 - في حال تعمدت تصدمة GG</p></div>
+            </div>
+            <p class="rules-notice">لن نسامح اي شخص ياخذ النموذج<br>نموذج ابو عتب</p>
+        </div>
+
+        <!-- قسم الجمس الأحمر -->
+        <div id="sub-red-gmc" class="rules-sub-view">
+            <div class="cards-grid">
+                <div class="def-card"><div class="def-icon">1</div><h3>الـجـمـس الأحـمـر وش يسوي؟</h3><p>الـجـمـس الأحـمـر يمر على كل جمس اسود و يتأكد من تحضيره</p></div>
+                <div class="def-card"><div class="def-icon">2</div><h3>الـجـمـس الأحـمـر ليه يمر على الـجـمـس الأسـود؟</h3><p>عشان يسجل نقاطهم و يرقي</p></div>
+                <div class="def-card"><div class="def-icon">3</div><h3>الـجـمـس الأحـمـر وش الي ممنوع عنده؟</h3><p>1 - ممنوع تمشي قدامة ياتروح بعد مايمشي بعيد او تروح طريق ثاني<br>2 - اذا ما وقفت له او مافتحت له الطريق بتتحول ل الأونر<br>3 - في حال صدمتة متعمد او غير متعمد GG</p></div>
+            </div>
+            <p class="rules-notice">لن نسامح اي شخص ياخذ النموذج<br>نموذج ابو عتب</p>
+        </div>
+    </section>
+
+    <!-- 3. روم التفعيل -->
+    <section id="view-activation" class="section-view">
+        <div class="section-header">
+            <div class="section-tag">التفعيل</div>
+            <h2 class="section-title">روم التفعيل</h2>
+            <p class="section-desc">عبّئ نموذج التفعيل للدخول إلى سيرفر دي لايف للحياة الواقعية.</p>
+        </div>
+
+        <div class="form-container">
+            <div class="form-title-bar">
+                <h3>نموذج تفعيل عضو جديد</h3>
+                <span class="section-tag" style="margin:0;">✅</span>
+            </div>
+
+            <form id="activationForm" onsubmit="submitActivation(event)">
+                <div class="form-group">
+                    <label for="act-discord">1 - اسمك / يوزرك في الديسكورد</label>
+                    <input type="text" id="act-discord" class="form-control" placeholder="مثال: k2hh8" required>
+                </div>
+                <div class="form-group">
+                    <label for="act-roblox">2 - اسمك في اللعبة / السوني / روبلوكس</label>
+                    <input type="text" id="act-roblox" class="form-control" placeholder="اكتب اسم حسابك..." required>
+                </div>
+                <div class="form-group">
+                    <label for="act-age">3 - عمرك</label>
+                    <input type="number" id="act-age" class="form-control" placeholder="اكتب عمرك..." min="10" max="99" required>
+                </div>
+                <div class="form-group">
+                    <label for="act-char">4 - اسم شخصيتك داخل الرول</label>
+                    <input type="text" id="act-char" class="form-control" placeholder="مثال: فهد العتيبي" required>
+                </div>
+                <div class="form-group">
+                    <label for="act-rdm">5 - ما معنى القتل العشوائي (RDM)؟</label>
+                    <textarea id="act-rdm" class="form-control" placeholder="اكتب إجابتك هنا..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="act-rules">6 - هل قرأت جميع قوانين دي لايف وتوافق على الالتزام بها؟</label>
+                    <select id="act-rules" class="form-control" required>
+                        <option value="">اختر الإجابة...</option>
+                        <option value="نعم، قرأت القوانين وألتزم بها بالكامل">نعم، قرأت القوانين وألتزم بها بالكامل</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit" id="sendActivationBtn">إرسال طلب التفعيل</button>
+                    <button type="button" class="btn-preview" onclick="prepareActivationSummary()">معاينة ونسخ</button>
+                </div>
+            </form>
+
+            <div class="status-msg" id="actStatusMsg"></div>
+
+            <div class="summary-box" id="actSummaryBox">
+                <h4>نص طلب التفعيل الجاهز للنسخ:</h4>
+                <pre id="actSummaryText"></pre>
+                <button type="button" class="btn-main" onclick="copyTextById('actSummaryText')">نسخ التفعيل</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. قسم التقديمات -->
+    <section id="view-applications" class="section-view">
+        <div class="section-header">
+            <div class="section-tag">التقديمات</div>
+            <h2 class="section-title">تقديمات دي لايف</h2>
+            <p class="section-desc">اختر القسم المطلوب وعبّئ الأسئلة المناسبة له ليتم إرساله مباشرة إلى الديسكورد.</p>
+        </div>
+
+        <div class="app-departments-grid" id="departmentsGrid"></div>
+
+        <div class="form-container">
+            <div class="form-title-bar">
+                <h3 id="selectedDeptTitle">تقديم · اداره</h3>
+                <span class="section-tag" style="margin:0;" id="selectedDeptTag">🔰</span>
+            </div>
+
+            <form id="dynamicAppForm" onsubmit="submitApplication(event)">
+                <div id="dynamicQuestions"></div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit" id="sendWebhookBtn">إرسال التقديم إلى الديسكورد</button>
+                    <button type="button" class="btn-preview" onclick="prepareSummary()">معاينة ونسخ</button>
+                </div>
+            </form>
+
+            <div class="status-msg" id="appStatusMsg"></div>
+
+            <div class="summary-box" id="appSummaryBox">
+                <h4>نص التقديم الجاهز للنسخ:</h4>
+                <pre id="appSummaryText"></pre>
+                <button type="button" class="btn-main" onclick="copyTextById('appSummaryText')">نسخ التقديم</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر Footer -->
+    <footer>
+        <div>
+            &copy; 2026 <strong>دي لايف (D-Life)</strong> — حقوق المبرمج: <strong>ابو عتب</strong> (<code>k2hh8</code>)
+        </div>
+        <ul class="footer-links">
+            <li><a href="#home" onclick="switchTab('home')">الرئيسية</a></li>
+            <li><a href="#dlife-rules" onclick="switchTab('dlife-rules')">قوانين دي لايف</a></li>
+            <li><a href="#activation" onclick="switchTab('activation')">التفعيل</a></li>
+            <li><a href="#applications" onclick="switchTab('applications')">التقديمات</a></li>
+            <li><a href="https://discord.gg/eacZGR48VA" target="_blank">سيرفر الديسكورد</a></li>
+        </ul>
+    </footer>
+
+    <!-- JavaScript للتنقل والبحث والتفعيل والتقديمات -->
+    <script>
+        const DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1583477695814311946/hEOMqog685-YNtsM6_ys_UTYrsARdIsvOvxQXQPBTG224cUB9u9Ks3VDHAim-RSDp4uw';
+
+        const DEPARTMENTS = [
+            { id: 'admin-team', name: 'تقديم · اداره', icon: '🔰', questions: ['ما هو اسمك في الديسكورد وكم عمرك؟', 'كم ساعة يمكنك التواجد يومياً داخل السيرفر؟', 'ما هي خبراتك السابقة في إدارة سيرفرات الحياة الواقعية؟', 'كيف تتصرف لو حدث خلاف بين عضوين أمامك؟'] },
+            { id: 'oversight', name: 'تقديم · رقابه', icon: '🥷', questions: ['ما هو اسمك في الديسكورد وكم عمرك؟', 'هل أنت ملم بقوانين الرول والجمس الأسود والأحمر؟', 'كيف تتعامل مع لاعب يخالف أثناء التحضير أو يرفض الوقوف؟', 'لماذا ترى أنك مناسب للرقابة في دي لايف؟'] },
+            { id: 'admin', name: 'تقديم · ادمن', icon: '🛑', questions: ['ما هو اسمك في الديسكورد وكم عمرك؟', 'ما الفرق بين المخالفة الإدارية ومخالفة الرول؟', 'كيف تتصرف عند تلقي بلاغ يتضمن إثباتاً وتصويراً؟', 'كم مدة خبرتك في أوامر الإشراف والمراقبة؟'] },
+            { id: 'interior', name: 'تقديم · الداخليه', icon: '👮‍♂️', questions: ['ما هو اسمك في الديسكورد واسم شخصيتك داخل الرول؟', 'ما هو القطاع أو الدور الذي تفضل العمل به في الداخلية؟', 'كيف تتصرف في حال وجود بلاغ خطف أو سرقة بنك؟', 'هل تلتزم بالواقعية والهدوء أثناء التفاوض؟'] },
+            { id: 'cia', name: 'تقديم · CIA', icon: '🕵️‍♂️', questions: ['ما هو اسمك في الديسكورد واسم شخصيتك السرية؟', 'كيف تحافظ على سرية المعلومات والتحقيقات داخل الرول؟', 'ما هي طريقتك في جمع الأدلة دون كسر القوانين؟', 'لماذا اخترت جهاز CIA تحديداً؟'] },
+            { id: 'swat', name: 'تقديم · SWAT', icon: '🪖', questions: ['ما هو اسمك في الديسكورد وكم عمرك؟', 'كيف تتصرف عند اقتحام موقع يحتجز فيه رهائن؟', 'ما مدى التزامك بأوامر القائد وعدم التسرع في إطلاق النار؟', 'هل لديك خبرة في التكتيكات والمداهمات؟'] },
+            { id: 'justice', name: 'تقديم · العدل', icon: '⚖️', questions: ['ما هو اسمك في الديسكورد واسم شخصيتك؟', 'كيف تضمن الحياد والعدالة في القضايا داخل الرول؟', 'ما هي الشروط الأساسية لقبول شكوى أو قضية؟', 'ما مدى إلمامك بالأنظمة والقوانين المعمول بها؟'] },
+            { id: 'media', name: 'تقديم · الإعلام', icon: '📰', questions: ['ما هو اسمك في الديسكورد وروابط أعمالك السابقة؟', 'ما نوع المحتوى الذي ستقدمه لدي لايف (تقارير، تغطيات، تصميم)؟', 'كيف تلتزم بالمناطق الآمنة وعدم إعاقة السيناريوهات؟', 'ما هو جدول نشرك المتوقع؟'] },
+            { id: 'falaq', name: 'تقديم · فلق', icon: '⚫', questions: ['ما هو اسمك في الديسكورد واسم شخصيتك؟', 'ما هي طبيعة دورك المتوقع في قسم فلق؟', 'كيف تحافظ على الانضباط والالتزام بالشخصية؟', 'ما الذي يميزك عن غيرك في هذا القسم؟'] },
+            { id: 'support', name: 'تقديم · الدعم · الفني', icon: '🎟️', questions: ['ما هو اسمك في الديسكورد وكم عمرك؟', 'ما هي خبرتك في حل مشاكل التذاكر والدعم الفني؟', 'كيف تتعامل مع عضو غاضب أو مستعجل داخل التذكرة؟', 'كم ساعة يمكنك متابعة التذاكر يومياً؟'] },
+            { id: 'streamer', name: 'تقديم · ستريمر', icon: '💻', questions: ['ما هو اسمك في الديسكورد ورابط قناتك؟', 'ما هو متوسط مشاهداتك وتفاعلك في البثوث؟', 'هل تلتزم بإخفاء الشاشة عند الحاجة وحماية معلومات السيرفر؟', 'لماذا ترغب بالبث من سيرفر دي لايف؟'] },
+            { id: 'sector', name: 'تقديم · فتح · قطاع', icon: '👮‍♂️', questions: ['ما هو اسم القطاع الذي ترغب في فتحه؟', 'ما هي فكرة القطاع ومهامه داخل الحياة الواقعية؟', 'كم عدد الأعضاء الجاهزين للانضمام معك في البداية؟', 'كيف ستضمن استمرار نشاط القطاع وعدم خموله؟'] },
+            { id: 'ssf', name: 'تقديم · SSF', icon: '🥷', questions: ['ما هو اسمك في الديسكورد واسم شخصيتك؟', 'ما هي خبرتك في العمليات الخاصة والعمل الجماعي؟', 'كيف تتصرف عند تعرض فريقك لكمين؟', 'هل أنت مستعد للالتزام التام بالتعليمات؟'] },
+            { id: 'iaa', name: 'تقديم · IAA', icon: '🕵️‍♂️', questions: ['ما هو اسمك في الديسكورد واسم شخصيتك؟', 'كيف تفرق بين التحقيق الاستخباراتي والتدخل العشوائي؟', 'ما هي طريقتك في توثيق المخالفات والمعلومات؟', 'لماذا اخترت قسم IAA؟'] },
+            { id: 'rdf', name: 'تقديم · RDF', icon: '♟️', questions: ['ما هو اسمك في الديسكورد واسم شخصيتك؟', 'ما هي خبرتك في التخطيط والتنسيق الميداني؟', 'كيف تتعامل مع المواقف الطارئة داخل الرول؟', 'ما الذي ستضيفه لقسم RDF؟'] }
+        ];
+
+        let currentDept = DEPARTMENTS[0];
+
+        function renderDepartments() {
+            const grid = document.getElementById('departmentsGrid');
+            grid.innerHTML = '';
+            DEPARTMENTS.forEach((dept, index) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'dept-btn' + (index === 0 ? ' active' : '');
+                btn.textContent = `${dept.icon} ${dept.name}`;
+                btn.onclick = () => selectDepartment(dept.id, btn);
+                grid.appendChild(btn);
+            });
+            selectDepartment(DEPARTMENTS[0].id, grid.firstChild);
+        }
+
+        function selectDepartment(deptId, btn) {
+            const dept = DEPARTMENTS.find(d => d.id === deptId) || DEPARTMENTS[0];
+            currentDept = dept;
+
+            document.querySelectorAll('.dept-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+
+            document.getElementById('selectedDeptTitle').textContent = dept.name;
+            document.getElementById('selectedDeptTag').textContent = dept.icon;
+            document.getElementById('appSummaryBox').style.display = 'none';
+            setStatusById('appStatusMsg', '', '');
+
+            const container = document.getElementById('dynamicQuestions');
+            container.innerHTML = '';
+
+            dept.questions.forEach((q, idx) => {
+                const group = document.createElement('div');
+                group.className = 'form-group';
+                group.innerHTML = `
+                    <label for="q-${idx}">${idx + 1} - ${q}</label>
+                    <textarea id="q-${idx}" class="form-control" data-question="${q}" placeholder="اكتب إجابتك هنا..." required></textarea>
+                `;
+                container.appendChild(group);
+            });
+        }
+
+        function setStatusById(elementId, type, message) {
+            const el = document.getElementById(elementId);
+            el.className = 'status-msg';
+            if (!type || !message) {
+                el.style.display = 'none';
+                el.textContent = '';
+                return;
+            }
+            el.classList.add(type);
+            el.textContent = message;
+            el.style.display = 'block';
+        }
+
+        function copyTextById(elementId) {
+            const text = document.getElementById(elementId).textContent;
+            navigator.clipboard.writeText(text);
+        }
+
+        /* ==================== التفعيل ==================== */
+        function buildActivationItems() {
+            return [
+                { question: 'اسمك / يوزرك في الديسكورد', answer: document.getElementById('act-discord').value.trim() },
+                { question: 'اسمك في اللعبة / السوني / روبلوكس', answer: document.getElementById('act-roblox').value.trim() },
+                { question: 'عمرك', answer: document.getElementById('act-age').value.trim() },
+                { question: 'اسم شخصيتك داخل الرول', answer: document.getElementById('act-char').value.trim() },
+                { question: 'ما معنى القتل العشوائي (RDM)؟', answer: document.getElementById('act-rdm').value.trim() },
+                { question: 'الموافقة على قوانين دي لايف', answer: document.getElementById('act-rules').value.trim() }
+            ];
+        }
+
+        function prepareActivationSummary() {
+            const items = buildActivationItems();
+            if (items.some(item => !item.answer)) {
+                setStatusById('actStatusMsg', 'error', 'يرجى تعبئة جميع خانات التفعيل قبل المعاينة.');
+                return;
+            }
+            const lines = items.map((item, idx) => `${idx + 1} - ${item.question}\nالإجابة: ${item.answer}`);
+            document.getElementById('actSummaryText').textContent = `✅ طلب تفعيل | دي لايف\n\n${lines.join('\n\n')}`;
+            document.getElementById('actSummaryBox').style.display = 'block';
+            setStatusById('actStatusMsg', '', '');
+        }
+
+        async function submitActivation(event) {
+            event.preventDefault();
+            const items = buildActivationItems();
+            if (items.some(item => !item.answer)) {
+                setStatusById('actStatusMsg', 'error', 'يرجى تعبئة جميع خانات التفعيل قبل الإرسال.');
+                return;
+            }
+
+            const sendBtn = document.getElementById('sendActivationBtn');
+            sendBtn.disabled = true;
+            sendBtn.textContent = 'جاري الإرسال...';
+            setStatusById('actStatusMsg', '', '');
+
+            const payload = {
+                username: 'دي لايف | التفعيل',
+                embeds: [
+                    {
+                        title: '✅ طلب تفعيل عضو جديد',
+                        color: 0x22c55e,
+                        fields: items.map((item, idx) => ({
+                            name: `${idx + 1}. ${item.question}`,
+                            value: item.answer.slice(0, 1024),
+                            inline: false
+                        })),
+                        footer: { text: 'D-Life | نظام التفعيل' },
+                        timestamp: new Date().toISOString()
+                    }
+                ]
+            };
+
+            try {
+                const res = await fetch(DISCORD_WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) throw new Error('Webhook response ' + res.status);
+
+                prepareActivationSummary();
+                setStatusById('actStatusMsg', 'success', 'تم إرسال طلب التفعيل بنجاح إلى روم الديسكورد.');
+                document.getElementById('activationForm').reset();
+            } catch (err) {
+                prepareActivationSummary();
+                setStatusById('actStatusMsg', 'error', 'تعذر الإرسال المباشر. يمكنك استخدام زر "نسخ التفعيل" وإرساله يدوياً في الديسكورد.');
+            } finally {
+                sendBtn.disabled = false;
+                sendBtn.textContent = 'إرسال طلب التفعيل';
+            }
+        }
+
+        /* ==================== التقديمات ==================== */
+        function buildAnswersPayload() {
+            return currentDept.questions.map((q, idx) => {
+                const input = document.getElementById(`q-${idx}`);
+                const val = input ? input.value.trim() : '';
+                return { question: q, answer: val };
+            });
+        }
+
+        function prepareSummary() {
+            const items = buildAnswersPayload();
+            if (items.some(item => !item.answer)) {
+                setStatusById('appStatusMsg', 'error', 'يرجى تعبئة جميع الأسئلة قبل المعاينة.');
+                return;
+            }
+            const lines = items.map((item, idx) => `${idx + 1} - ${item.question}\nالإجابة: ${item.answer}`);
+            document.getElementById('appSummaryText').textContent = `${currentDept.icon} ${currentDept.name}\n\n${lines.join('\n\n')}`;
+            document.getElementById('appSummaryBox').style.display = 'block';
+            setStatusById('appStatusMsg', '', '');
+        }
+
+        async function submitApplication(event) {
+            event.preventDefault();
+            const items = buildAnswersPayload();
+            if (items.some(item => !item.answer)) {
+                setStatusById('appStatusMsg', 'error', 'يرجى تعبئة جميع الأسئلة قبل الإرسال.');
+                return;
+            }
+
+            const sendBtn = document.getElementById('sendWebhookBtn');
+            sendBtn.disabled = true;
+            sendBtn.textContent = 'جاري الإرسال...';
+            setStatusById('appStatusMsg', '', '');
+
+            const payload = {
+                username: 'دي لايف | التقديمات',
+                embeds: [
+                    {
+                        title: `${currentDept.icon} ${currentDept.name}`,
+                        color: 0x3b82f6,
+                        fields: items.map((item, idx) => ({
+                            name: `${idx + 1}. ${item.question}`,
+                            value: item.answer.slice(0, 1024),
+                            inline: false
+                        })),
+                        footer: { text: 'D-Life | نظام التقديمات' },
+                        timestamp: new Date().toISOString()
+                    }
+                ]
+            };
+
+            try {
+                const res = await fetch(DISCORD_WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) throw new Error('Webhook response ' + res.status);
+
+                prepareSummary();
+                setStatusById('appStatusMsg', 'success', 'تم إرسال تقديمك بنجاح إلى روم الديسكورد.');
+                document.getElementById('dynamicAppForm').reset();
+            } catch (err) {
+                prepareSummary();
+                setStatusById('appStatusMsg', 'error', 'تعذر الإرسال المباشر (قد يكون بسبب حظر المتصفح CORS أو صلاحية الرابط). يمكنك استخدام زر "نسخ التقديم" وإرساله يدوياً.');
+            } finally {
+                sendBtn.disabled = false;
+                sendBtn.textContent = 'إرسال التقديم إلى الديسكورد';
+            }
+        }
+
+        /* ==================== التنقل والبحث ==================== */
+        function switchTab(tabId) {
+            const views = document.querySelectorAll('.section-view');
+            views.forEach(v => v.classList.remove('active'));
+            document.getElementById('view-' + tabId).classList.add('active');
+
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(l => l.classList.remove('active'));
+            const activeNav = document.getElementById('nav-' + tabId);
+            if (activeNav) activeNav.classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchSubTab(subId, btn) {
+            const subViews = document.querySelectorAll('.rules-sub-view');
+            subViews.forEach(v => v.classList.remove('active'));
+            document.getElementById('sub-' + subId).classList.add('active');
+
+            const btns = document.querySelectorAll('.sub-tab-btn');
+            btns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function filterRules(gridId, inputId) {
+            const input = document.getElementById(inputId).value.toLowerCase();
+            const cards = document.querySelectorAll('#' + gridId + ' .def-card');
+
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                card.style.display = text.includes(input) ? 'block' : 'none';
+            });
+        }
+
+        renderDepartments();
+    </script>
+</body>
+</html>
